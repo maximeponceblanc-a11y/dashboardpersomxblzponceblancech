@@ -1,615 +1,252 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hub Personnel</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Hub Personnel</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Layout: control-desk header (greeting, clock, search) above a bento of colour-coded sections; each link is a tile with a monogram block. */
+:root{
+  --bg:#EDF0F5; --surface:#FFFFFF; --surface-2:#F5F7FA; --line:#D9DEE8;
+  --fg:#141A2A; --muted:#5B6478; --accent:#2F49D1;
+  --c-ia:#7A4FD6; --c-erp:#D97A12; --c-ext:#0E8C82; --c-app:#2F49D1; --c-web:#C2365C;
+  --shadow:0 1px 2px rgba(20,26,42,.06),0 8px 24px -12px rgba(20,26,42,.18);
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D111B; --surface:#161C2A; --surface-2:#1C2333; --line:#2A3347;
+  --fg:#E9ECF4; --muted:#98A1B6; --accent:#7D92FF;
+  --c-ia:#A98BFF; --c-erp:#F2A54A; --c-ext:#3CC7B9; --c-app:#7D92FF; --c-web:#F27399;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D111B; --surface:#161C2A; --surface-2:#1C2333; --line:#2A3347;
+  --fg:#E9ECF4; --muted:#98A1B6; --accent:#7D92FF;
+  --c-ia:#A98BFF; --c-erp:#F2A54A; --c-ext:#3CC7B9; --c-app:#7D92FF; --c-web:#F27399;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6); color-scheme:dark}
 
-  :root {
-    --bg: #f5f4f0;
-    --surface: #ffffff;
-    --surface2: #f0eeea;
-    --border: rgba(0,0,0,0.10);
-    --border2: rgba(0,0,0,0.18);
-    --text: #1a1a18;
-    --text2: #5f5e5a;
-    --text3: #9a9892;
-    --radius-md: 8px;
-    --radius-lg: 14px;
-  }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:28px 64px;display:grid;gap:28px}
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1a1a18;
-      --surface: #242422;
-      --surface2: #2e2e2c;
-      --border: rgba(255,255,255,0.10);
-      --border2: rgba(255,255,255,0.18);
-      --text: #f0eeea;
-      --text2: #a8a6a0;
-      --text3: #5f5e5a;
-    }
-  }
+/* Hero: production photo with a directional scrim; text always light on it */
+.hero{position:relative;border-radius:26px;overflow:hidden;min-height:clamp(300px,42vw,440px);display:grid;align-content:space-between;gap:28px;padding:clamp(20px,3.5vw,40px);color:#F4F6FB;background:#1a1d24 url("banner-production.jpg.jpg") 62% 60%/cover no-repeat;box-shadow:var(--shadow);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(10,13,22,.88) 0%,rgba(10,13,22,.62) 42%,rgba(10,13,22,.15) 75%),linear-gradient(0deg,rgba(10,13,22,.75) 0%,transparent 45%)}
+.swatches{display:flex;gap:4px}
+.swatches i{width:22px;height:8px;border-radius:2px}
+.top{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.hello small{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,246,251,.78)}
+.hello h1{font-family:var(--f-display);font-weight:800;font-size:clamp(38px,6vw,72px);line-height:.98;letter-spacing:-.03em;margin:16px 0 0;text-wrap:balance}
+.hello h1 em{font-style:normal;color:#FFD34D}
+.hello p{margin:12px 0 0;max-width:40ch;color:rgba(244,246,251,.8);font-size:16px}
+.clock{font-family:var(--f-display);font-weight:500;font-size:clamp(28px,4vw,48px);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:right;line-height:1;color:#fff;background:rgba(10,13,22,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 16px}
+.clock span{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;color:rgba(244,246,251,.7)}
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .chip{background:rgba(10,13,22,.4);color:#F4F6FB;border-color:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero .chip[aria-pressed="true"]{background:#F4F6FB;color:#141A2A;border-color:#F4F6FB}
+.hero .search{border-color:transparent}
+.search{flex:1 1 320px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px;box-shadow:var(--shadow)}
+.search:focus-within{border-color:var(--accent)}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--fg);font:500 16px var(--f-body);padding:14px 0;outline:none}
+.search kbd{font-family:var(--f-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{--c:var(--accent);font:600 13px var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip:focus-visible,.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-  .banniere {
-    width: 100%;
-    height: 220px;
-    background-image: url('banner-production.jpg.jpg');
-    background-size: cover;
-    background-position: center 60%;
-    border-bottom: 1px solid var(--border);
-  }
+/* Recent strip */
+.recent{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.recent>b{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.rpill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px 12px 6px 6px;font-weight:600;font-size:13px}
+.rpill:hover{border-color:var(--c)}
+.rpill .mono{width:24px;height:24px;font-size:11px;border-radius:6px}
 
-  .container {
-    max-width: 780px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 2rem 1rem;
-  }
+/* Sections */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.sec{--c:var(--accent);grid-column:span 12;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);min-width:0;position:relative;overflow:hidden}
+.sec::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%);pointer-events:none}
+.sec.half{grid-column:span 6}
+.sec header{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec h2{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c);transform:rotate(45deg)}
+.sec header span{font:500 12px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.tiles{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.sec.half .tiles{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 
-  header {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    padding-bottom: .5rem;
-    border-bottom: 0.5px solid var(--border);
-  }
+.tile{--c:inherit;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-decoration:none;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px;transition:transform .18s ease,border-color .18s ease,background .18s ease;min-width:0}
+.tile:hover{transform:translateY(-2px);border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--surface-2))}
+.mono{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font:700 16px var(--f-display);color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));letter-spacing:-.02em;flex:none}
+.tile .txt{min-width:0}
+.tile b{display:block;font-weight:600;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.tile small{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin-top:2px}
+.tile code{display:block;font:400 11px var(--f-mono);color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.tile .go{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:background .18s,color .18s}
+.tile:hover .go{background:var(--c);color:#fff}
+.tag{display:inline-block;font:600 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:5px;margin-left:6px;vertical-align:2px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.tag.warn{color:var(--c-erp);background:color-mix(in srgb,var(--c-erp) 14%,transparent)}
+.tile.first{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
 
-  header h1 {
-    font-size: 20px;
-    font-weight: 500;
-    color: var(--text);
-  }
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:15px}
+footer{color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
 
-  header p {
-    font-size: 13px;
-    color: var(--text3);
-    margin-top: 2px;
-  }
-
-  .header-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #1D9E75;
-    flex-shrink: 0;
-  }
-
-  .section-label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: .07em;
-    text-transform: uppercase;
-    color: var(--text3);
-    margin-bottom: .5rem;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .65rem;
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .65rem;
-  }
-
-  @media (max-width: 520px) {
-    .grid-3, .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 360px) {
-    .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  }
-
-  .card {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: .9rem 1rem;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    gap: .4rem;
-    transition: border-color .18s, background .18s, transform .12s;
-    cursor: pointer;
-  }
-
-  .card:hover {
-    border-color: var(--border2);
-    background: var(--surface2);
-    transform: translateY(-1px);
-  }
-
-  .card:active { transform: translateY(0); }
-
-  .card-header {
-    display: flex;
-    align-items: center;
-    gap: .6rem;
-  }
-
-  .icon-wrap {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 18px;
-  }
-
-  .card-title {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    line-height: 1.3;
-  }
-
-  .card-sub {
-    font-size: 11px;
-    color: var(--text3);
-    line-height: 1.3;
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 2px 8px;
-    border-radius: 999px;
-    align-self: flex-start;
-  }
-
-  .badge i { font-size: 11px; }
-  .badge-ai    { background: #EAF3DE; color: #3B6D11; }
-  .badge-auto  { background: #E6F1FB; color: #185FA5; }
-  .badge-app   { background: #EEEDFE; color: #3C3489; }
-  .badge-tool  { background: #FAEEDA; color: #854F0B; }
-  .badge-web   { background: #fce8f3; color: #993556; }
-  .badge-erp   { background: #f4ebf2; color: #714B67; }
-  .badge-gray  { background: var(--surface2); color: var(--text3); }
-
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #1D9E75;
-    flex-shrink: 0;
-  }
-
-  .status-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .disabled {
-    opacity: .5;
-    pointer-events: none;
-  }
+@media (max-width:860px){.sec.half{grid-column:span 12}}
+@media (max-width:560px){
+  .top{grid-template-columns:1fr}.clock{text-align:left;justify-self:start;order:-1;font-size:24px;padding:8px 12px}
+  .hero{border-radius:20px;background-position:70% 60%}
+  .tiles,.sec.half .tiles{grid-template-columns:1fr}
+  .sec{padding:16px;border-radius:18px}
+  .search kbd{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tile,.tile .go{transition:none}.tile:hover{transform:none}}
 </style>
-</head>
-<body>
 
-<div class="banniere"></div>
-
-<div class="container">
-
-  <header>
-    <div class="header-dot"></div>
-    <div>
-      <h1>Hub Personnel</h1>
-      <p>Raccourcis vers tous les outils</p>
+<div class="wrap">
+  <div class="hero">
+  <div class="top">
+    <div class="hello">
+      <small><span class="swatches" aria-hidden="true"><i style="background:#E5533D"></i><i style="background:#F28C28"></i><i style="background:#F2C230"></i><i style="background:#6BA84F"></i><i style="background:#3D8FD1"></i></span><span id="date">Ponceblanc · LBFI</span></small>
+      <h1><span id="greet">Bonjour</span>, <em>Maxime</em>.</h1>
+      <p>Tous tes outils Ponceblanc et LBFI, à un clic.</p>
     </div>
-  </header>
+    <div class="clock" id="clock">--:--<span>Paris</span></div>
+  </div>
 
-  <!-- IA -->
-  <section>
-    <p class="section-label">Intelligence artificielle</p>
-    <div class="grid-3">
+  <div class="tools">
+    <label class="search" for="q">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Rechercher un outil… (Entrée pour ouvrir)" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <div class="chips" id="chips"></div>
+  </div>
+  </div>
 
-      <a class="card" href="https://chatgpt.com/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e9f7ee">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08-4.778 2.758a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.993l-2.602 1.5-2.607-1.5z" fill="#10a37f"/></svg>
-          </div>
-          <div>
-            <p class="card-title">GPT</p>
-            <p class="card-sub">v4 Turbo</p>
-          </div>
-        </div>
-        <div class="status-row"><div class="dot"></div><span class="badge badge-ai">Actif</span></div>
-      </a>
+  <div class="recent" id="recent" hidden></div>
 
-      <a class="card" href="https://claude.ai/new" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#fdf0e8">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-4.492 2.527v.478zm8.033 4.906l-2.466-4.22-.172-.043-.13.085v.213l2.464 4.18.304-.215zm-5.44-9.77l-.85.084L3.5 5.497l.78-.433 3.022 6.027zm10.593 4.342l-.375-.14.031-6.88.344-.142v7.162zM15.816 4.937L9.77 2.183l-.116.27 5.601 2.524.56-.04zm5.694 6.9l-.2.34-3.573-1.148-.173-.288.17-.21 3.777 1.306zm-5.95-6.584l4.069 3.462-.147.291-.278.04-4.157-3.543.513-.25zm2.96 10.812l-5.033 3.219-.239-.191v-.303l4.92-3.148.352.423zM4.384 9.862l.326-.87 2.898 1.093-.11.44-.476.062-2.638-.725zm9.593-4.935l.638.584-8.036 8.79-.638-.585 8.036-8.789zm1.382 1.267l.638.584-8.036 8.79-.638-.584 8.036-8.79z" fill="#d97757"/></svg>
-          </div>
-          <div>
-            <p class="card-title">Claude</p>
-            <p class="card-sub">Sonnet 4</p>
-          </div>
-        </div>
-        <div class="status-row"><div class="dot"></div><span class="badge badge-ai">Actif</span></div>
-      </a>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Aucun outil ne correspond à cette recherche.</div>
 
-      <a class="card" href="https://gemini.google.com/app?hl=fr" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e8f0fe">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gem-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4285f4"/><stop offset="100%" stop-color="#9b59b6"/></linearGradient></defs><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.19 0 2.32.28 3.33.76L5.76 15.33A7.942 7.942 0 015 12c0-4.41 3.59-8 7-8zm0 14c-1.19 0-2.32-.28-3.33-.76l9.57-9.57c.48 1.01.76 2.14.76 3.33 0 4.41-3.59 8-7 8z" fill="url(#gem-g)"/></svg>
-          </div>
-          <div>
-            <p class="card-title">Gemini</p>
-            <p class="card-sub">v1.5 Pro</p>
-          </div>
-        </div>
-        <div class="status-row"><div class="dot"></div><span class="badge badge-ai">Actif</span></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ERP -->
-  <section>
-    <p class="section-label">ERP</p>
-    <div class="grid-3">
-
-      <a class="card" href="http://46.105.43.136:8069/odoo" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#f4ebf2">
-            <i class="ti ti-server" style="color:#714B67" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Odoo production</p>
-            <p class="card-sub">46.105.43.136</p>
-          </div>
-        </div>
-        <span class="badge badge-erp"><i class="ti ti-login" aria-hidden="true"></i> Se connecter</span>
-      </a>
-
-      <a class="card" href="http://odoo.marine.com.tn:8069/web/login?redirect=%2Fodoo%3F" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#f4ebf2">
-            <i class="ti ti-server" style="color:#714B67" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Odoo old</p>
-            <p class="card-sub">odoo.marine.com.tn</p>
-          </div>
-        </div>
-        <span class="badge badge-erp"><i class="ti ti-login" aria-hidden="true"></i> Se connecter</span>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- Services externes -->
-  <section>
-    <p class="section-label">Services externes</p>
-    <div class="grid-3">
-
-      <a class="card" href="https://mail.google.com/mail/u/0/?hl=fr#inbox" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#fce8e6">
-            <i class="ti ti-mail" style="color:#d44638" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Gmail</p>
-            <p class="card-sub">Messagerie</p>
-          </div>
-        </div>
-        <span class="badge badge-tool"><i class="ti ti-inbox" aria-hidden="true"></i> Boîte de réception</span>
-      </a>
-
-      <a class="card" href="https://github.com/dashboard" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#f0f0f0">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z" fill="#24292e"/></svg>
-          </div>
-          <div>
-            <p class="card-title">GitHub</p>
-            <p class="card-sub">Dépôts & commits</p>
-          </div>
-        </div>
-        <span class="badge badge-auto"><i class="ti ti-code" aria-hidden="true"></i> Dashboard</span>
-      </a>
-
-      <a class="card" href="https://make.powerautomate.com/environments/Default-68ab5142-2da3-4ba2-8b4d-14a5858d2727/flows" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e8f1ff">
-            <i class="ti ti-player-play" style="color:#0066cc" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Power Automate</p>
-            <p class="card-sub">Automatisations</p>
-          </div>
-        </div>
-        <div class="status-row"><div class="dot"></div><span class="badge badge-auto">Actif</span></div>
-      </a>
-
-      <a class="card" href="https://share.streamlit.io/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#ffeeee">
-            <i class="ti ti-chart-line" style="color:#ff4b4b" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Streamlit</p>
-            <p class="card-sub">Hébergement apps</p>
-          </div>
-        </div>
-        <span class="badge badge-tool"><i class="ti ti-cloud" aria-hidden="true"></i> Share</span>
-      </a>
-
-      <a class="card" href="https://app.clickup.com/90121858509/v/g/2kxuwved-512" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#F2E6FF">
-            <i class="ti ti-layout-kanban" style="color:#7B2CBF" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">ClickUp</p>
-            <p class="card-sub">Espace personnel</p>
-          </div>
-        </div>
-        <span class="badge badge-tool"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://auth-espace-assure.sgsante.fr/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#ffebee">
-            <i class="ti ti-heart" style="color:#d32f2f" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Mutuelle SG Santé</p>
-            <p class="card-sub">Espace assuré</p>
-          </div>
-        </div>
-        <span class="badge badge-tool"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://supabase.com/dashboard/org/ommyvmvcuqbtsnupkkli/billing" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e9fae8">
-            <i class="ti ti-database" style="color:#2f9e44" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Supabase</p>
-            <p class="card-sub">Dashboard & Billing</p>
-          </div>
-        </div>
-        <span class="badge badge-tool"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://espace-client.entreprises-collectivites.engie.fr/nec/#/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e6f1fb">
-            <i class="ti ti-bolt" style="color:#185FA5" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Engie - Ponceblanc</p>
-            <p class="card-sub">Espace client</p>
-          </div>
-        </div>
-        <span class="badge badge-tool"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://pro.primeo-energie.fr/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#faeeda">
-            <i class="ti ti-bulb" style="color:#854F0B" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Elec - LBFI</p>
-            <p class="card-sub">Primeo Energie</p>
-          </div>
-        </div>
-        <span class="badge badge-tool"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://keycloak.sefe-energy.pro/realms/customer-portal/protocol/openid-connect/auth?response_type=code&client_id=customer-portal-frontend&redirect_uri=https%3A%2F%2Fespace-client.sefe-energy.pro%2Fauth%2Fcallback%2Fkeycloak&code_challenge=8tsbaiQb7iHnu0aqMtJW8JSito8u7oLIctJGiPOFMeM&code_challenge_method=S256&scope=openid+profile+email" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#fce8f3">
-            <i class="ti ti-flame" style="color:#993556" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Gaz - LBFI</p>
-            <p class="card-sub">SEFE Energy</p>
-          </div>
-        </div>
-        <span class="badge badge-tool"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- Apps maison -->
-  <section>
-    <p class="section-label">Apps maison</p>
-    <div class="grid-2">
-
-      <a class="card" href="https://suivitempssemaine.streamlit.app/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e1f5ee">
-            <i class="ti ti-calendar-stats" style="color:#0F6E56" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Suivi d'activité hebdo LBFI</p>
-            <p class="card-sub">Streamlit</p>
-          </div>
-        </div>
-        <span class="badge badge-app"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://suivitempssemaine.streamlit.app/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e1f5ee">
-            <i class="ti ti-clock" style="color:#0F6E56" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Suivi des temps LBFI</p>
-            <p class="card-sub">Streamlit</p>
-          </div>
-        </div>
-        <span class="badge badge-app"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://analysedelais.streamlit.app/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#faeeda">
-            <i class="ti ti-chart-dots" style="color:#854F0B" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Analyse des délais</p>
-            <p class="card-sub">Streamlit</p>
-          </div>
-        </div>
-        <span class="badge badge-tool"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://commercial-wbgz3xutxsf6utt24nynnr.streamlit.app/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e6f1fb">
-            <i class="ti ti-chart-bar" style="color:#185FA5" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Dashboard Commercial</p>
-            <p class="card-sub">Streamlit</p>
-          </div>
-        </div>
-        <span class="badge badge-auto"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://lbficommercial.streamlit.app/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e6f1fb">
-            <i class="ti ti-building-store" style="color:#185FA5" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Dashboard LBFI</p>
-            <p class="card-sub">Commercial uniquement</p>
-          </div>
-        </div>
-        <span class="badge badge-auto"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://aide-decision-ponceblanc.streamlit.app/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e6f4ea">
-            <i class="ti ti-percentage" style="color:#137333" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Mon estimateur de marge</p>
-            <p class="card-sub">Streamlit</p>
-          </div>
-        </div>
-        <span class="badge badge-app"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://conversiondevislbfi-8kvjnuugu6axih56dzkdwk.streamlit.app/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e1f5ee">
-            <i class="ti ti-file-text" style="color:#0F6E56" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Conversion Devis LBFI</p>
-            <p class="card-sub">Streamlit</p>
-          </div>
-        </div>
-        <span class="badge badge-app"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://claude.ai/artifact/LyDAo94CJGQjLiggTyDqFF?sk=aE1CFL9fAUFupefzc-Enhw" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e1f5ee">
-            <i class="ti ti-settings" style="color:#0F6E56" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Conversion DT</p>
-            <p class="card-sub">Générateur de Dossier Technique · Streamlit</p>
-          </div>
-        </div>
-        <span class="badge badge-app"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-      <a class="card" href="https://ponceblanc-n8n.flowmatic.cloud/form/31dc0812-7b6f-4fcd-a0eb-4670ab0a6c02" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e6f1fb">
-            <i class="ti ti-device-tablet" style="color:#185FA5" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Import Tablettes</p>
-            <p class="card-sub">Formulaire n8n</p>
-          </div>
-        </div>
-        <span class="badge badge-auto"><i class="ti ti-external-link" aria-hidden="true"></i> Ouvrir</span>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- Sites web -->
-  <section>
-    <p class="section-label">Sites internet</p>
-    <div class="grid-3">
-
-      <a class="card" href="https://www.lbfi-international.com/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#e1f5ee">
-            <i class="ti ti-world" style="color:#0F6E56" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">LBFI</p>
-            <p class="card-sub">lbfi-international.com</p>
-          </div>
-        </div>
-        <span class="badge badge-web"><i class="ti ti-external-link" aria-hidden="true"></i> Visiter</span>
-      </a>
-
-      <a class="card" href="https://ponceblanc-echantillonnage.fr/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#faeeda">
-            <i class="ti ti-world" style="color:#854F0B" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Ponceblanc</p>
-            <p class="card-sub">ponceblanc-echantillonnage.fr</p>
-          </div>
-        </div>
-        <span class="badge badge-web"><i class="ti ti-external-link" aria-hidden="true"></i> Visiter</span>
-      </a>
-
-      <a class="card" href="https://boite.ponceblanc-echantillonnage.fr/" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="icon-wrap" style="background:#fce8f3">
-            <i class="ti ti-package" style="color:#993556" aria-hidden="true"></i>
-          </div>
-          <div>
-            <p class="card-title">Ponceblanc boîtes</p>
-            <p class="card-sub">boite.ponceblanc…</p>
-          </div>
-        </div>
-        <span class="badge badge-web"><i class="ti ti-external-link" aria-hidden="true"></i> Visiter</span>
-      </a>
-
-    </div>
-  </section>
-
+  <footer>
+    <span>Raccourcis : <kbd>/</kbd> rechercher · <kbd>Entrée</kbd> ouvrir le premier résultat · <kbd>Échap</kbd> effacer</span>
+    <span id="count"></span>
+  </footer>
 </div>
-</body>
-</html>
+
+<script>
+const SECTIONS=[
+ {id:"apps",name:"Apps maison",color:"--c-app",wide:true,items:[
+  ["Suivi d'activité hebdo LBFI","Streamlit","https://suivitempssemaine.streamlit.app/","SA"],
+  ["Suivi des temps LBFI","Streamlit","https://suivitempssemaine.streamlit.app/","ST"],
+  ["Analyse des délais","Streamlit","https://analysedelais.streamlit.app/","AD"],
+  ["Dashboard Commercial","Streamlit","https://commercial-wbgz3xutxsf6utt24nynnr.streamlit.app/","DC"],
+  ["Dashboard LBFI","Commercial uniquement","https://lbficommercial.streamlit.app/","DL"],
+  ["Mon estimateur de marge","Streamlit","https://aide-decision-ponceblanc.streamlit.app/","€"],
+  ["Conversion Devis LBFI","Streamlit","https://conversiondevislbfi-8kvjnuugu6axih56dzkdwk.streamlit.app/","CD"],
+  ["Conversion DT","Générateur de dossier technique","https://dtfromodootemplate-yxcwsyrzzpbhppnarachq2.streamlit.app/","DT"],
+  ["Import Tablettes","Formulaire n8n","https://ponceblanc-n8n.flowmatic.cloud/form/31dc0812-7b6f-4fcd-a0eb-4670ab0a6c02","IT"]]},
+ {id:"ia",name:"Intelligence artificielle",color:"--c-ia",items:[
+  ["ChatGPT","OpenAI","https://chatgpt.com/","G"],
+  ["Claude","Anthropic","https://claude.ai/new","C"],
+  ["Gemini","Google","https://gemini.google.com/app?hl=fr","Ge"]]},
+ {id:"erp",name:"ERP Odoo",color:"--c-erp",items:[
+  ["Odoo production","Instance principale","http://46.105.43.136:8069/odoo","OP",""],
+  ["Odoo old","odoo.marine.com.tn","http://odoo.marine.com.tn:8069/web/login?redirect=%2Fodoo%3F","OA","Archive"]]},
+ {id:"ext",name:"Services externes",color:"--c-ext",wide:true,items:[
+  ["Gmail","Boîte de réception","https://mail.google.com/mail/u/0/?hl=fr#inbox","M"],
+  ["GitHub","Dépôts & commits","https://github.com/dashboard","GH"],
+  ["Power Automate","Flux d'automatisation","https://make.powerautomate.com/environments/Default-68ab5142-2da3-4ba2-8b4d-14a5858d2727/flows","PA"],
+  ["Streamlit","Hébergement des apps","https://share.streamlit.io/","S"],
+  ["ClickUp","Espace personnel","https://app.clickup.com/90121858509/v/g/2kxuwved-512","CU"],
+  ["Supabase","Dashboard & facturation","https://supabase.com/dashboard/org/ommyvmvcuqbtsnupkkli/billing","SB"],
+  ["Mutuelle SG Santé","Espace assuré","https://auth-espace-assure.sgsante.fr/","SG"],
+  ["Engie · Ponceblanc","Espace client énergie","https://espace-client.entreprises-collectivites.engie.fr/nec/#/","EN"],
+  ["Électricité · LBFI","Primeo Énergie","https://pro.primeo-energie.fr/","⚡"],
+  ["Gaz · LBFI","SEFE Energy","https://espace-client.sefe-energy.pro/","GZ"]]},
+ {id:"web",name:"Sites internet",color:"--c-web",items:[
+  ["LBFI","lbfi-international.com","https://www.lbfi-international.com/","LB"],
+  ["Ponceblanc","ponceblanc-echantillonnage.fr","https://ponceblanc-echantillonnage.fr/","PB"],
+  ["Ponceblanc boîtes","boite.ponceblanc-echantillonnage.fr","https://boite.ponceblanc-echantillonnage.fr/","BX"]]}
+];
+// half-width layout for the two short sections side by side
+const HALF={ia:true,erp:true};
+const ALL=[];SECTIONS.forEach(s=>s.items.forEach(([name,sub,url,mono,tag])=>ALL.push({sec:s,name,sub,url,mono,tag})));
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const host=u=>{try{return new URL(u).host}catch(e){return u}};
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const arrow='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+let filter=store.get("hub.filter","all"),query="";
+// order: IA + ERP side by side, then apps, ext, web
+const ORDER=["ia","erp","apps","ext","web"];
+
+function tileHTML(it){
+  const tag=it.tag?`<span class="tag warn">${it.tag}</span>`:"";
+  return `<a class="tile" href="${it.url}" target="_blank" rel="noopener" style="--c:var(${it.sec.color})" data-url="${it.url}">
+    <span class="mono">${it.mono}</span>
+    <span class="txt"><b>${it.name}${tag}</b><small>${it.sub}</small><code>${host(it.url)}</code></span>
+    <span class="go">${arrow}</span></a>`;
+}
+function render(){
+  const q=norm(query.trim());
+  let html="",n=0;
+  ORDER.map(id=>SECTIONS.find(s=>s.id===id)).forEach(s=>{
+    if(filter!=="all"&&filter!==s.id)return;
+    const items=ALL.filter(it=>it.sec===s&&(!q||norm(it.name+" "+it.sub+" "+host(it.url)).includes(q)));
+    if(!items.length)return;
+    n+=items.length;
+    const half=HALF[s.id]&&filter==="all"&&!q;
+    html+=`<section class="sec${half?" half":""}" style="--c:var(${s.color})"><header><h2>${s.name}</h2><span>${String(items.length).padStart(2,"0")} lien${items.length>1?"s":""}</span></header><div class="tiles">${items.map(tileHTML).join("")}</div></section>`;
+  });
+  $("grid").innerHTML=html;
+  $("empty").hidden=n>0;
+  $("count").textContent=`${n} / ${ALL.length} outils`;
+  const first=$("grid").querySelector(".tile");
+  if(first&&q)first.classList.add("first");
+}
+function renderChips(){
+  const opts=[{id:"all",name:"Tout",color:"--fg"}].concat(ORDER.map(id=>SECTIONS.find(s=>s.id===id)));
+  $("chips").innerHTML=opts.map(o=>`<button class="chip" type="button" data-f="${o.id}" aria-pressed="${filter===o.id}" style="--c:var(${o.color})"><i></i>${o.name}</button>`).join("");
+}
+function renderRecent(){
+  const rec=store.get("hub.recent",[]).map(u=>ALL.find(it=>it.url===u&&true)).filter(Boolean).slice(0,6);
+  const el=$("recent");
+  if(!rec.length){el.hidden=true;return}
+  el.hidden=false;
+  el.innerHTML="<b>Récents</b>"+rec.map(it=>`<a class="rpill" href="${it.url}" target="_blank" rel="noopener" style="--c:var(${it.sec.color})" data-url="${it.url}"><span class="mono" style="--c:var(${it.sec.color})">${it.mono}</span>${it.name}</a>`).join("");
+}
+function remember(url){
+  const r=store.get("hub.recent",[]).filter(u=>u!==url);r.unshift(url);store.set("hub.recent",r.slice(0,6));
+  setTimeout(renderRecent,300);
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[data-url]");if(a)remember(a.dataset.url);
+  const c=e.target.closest(".chip");if(c){filter=c.dataset.f;store.set("hub.filter",filter);renderChips();render();}
+});
+$("q").addEventListener("input",e=>{query=e.target.value;render()});
+$("q").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){const f=$("grid").querySelector(".tile");if(f){e.preventDefault();f.click();}}
+  if(e.key==="Escape"){e.target.value="";query="";render();e.target.blur()}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&document.activeElement!==$("q")){e.preventDefault();$("q").focus()}
+});
+
+function tick(){
+  const now=new Date(),tz="Europe/Paris";
+  const t=new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:tz}).format(now);
+  const d=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:tz}).format(now);
+  const h=+new Intl.DateTimeFormat("fr-FR",{hour:"numeric",hour12:false,timeZone:tz}).format(now);
+  $("clock").innerHTML=`${t}<span>Paris</span>`;
+  $("date").textContent=d;
+  $("greet").textContent=h>=18||h<5?"Bonsoir":"Bonjour";
+}
+if(!SECTIONS.some(s=>s.id===filter)&&filter!=="all")filter="all";
+tick();setInterval(tick,15000);renderChips();render();renderRecent();
+</script>
+
+</body></html>
